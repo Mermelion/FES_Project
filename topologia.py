@@ -1,6 +1,6 @@
-########################
-## CLASE : TOPOLOGIA  ##
-########################
+#########################
+##  CLASE : TOPOLOGIA  ##
+#########################
 
 # Aquesta classe gestiona l'estructura global de la xarxa.
 # Rep els dispositius creats pel Lector i s'encarregarà d'enllaçar els pares i els fills

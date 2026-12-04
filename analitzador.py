@@ -1,6 +1,6 @@
-##########################
-## CLASE : ANALITZADOR  ##
-##########################
+#########################
+## CLASE : ANALITZADOR ##
+#########################
 
 # Aquesta classe és el cervell del diagnòstic de la xarxa.
 # S'encarregarà de dues feines principals sobre els dispositius ja sondejats:

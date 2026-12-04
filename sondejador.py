@@ -1,6 +1,6 @@
-########################
-## CLASE : SONDEJADOR ##
-########################
+#########################
+##  CLASE : SONDEJADOR ##
+#########################
 
 # Aquesta classe s'encarrega de fer les proves de connectivitat (sondeig) a cada dispositiu de la xarxa.
 # Inclou les dues modalitats previstes a la memòria del projecte:

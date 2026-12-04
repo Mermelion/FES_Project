@@ -1,6 +1,6 @@
-########################
-##   CLASE : LECTOR   ##
-########################
+#########################
+##   CLASE : LECTOR    ##
+#########################
 
 # Aquesta clase permet llegir els json carregats per l'usuari
 # Amb les dades llegides crearà dispositius

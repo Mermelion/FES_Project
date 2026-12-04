@@ -1,6 +1,6 @@
-########################
-## CLASE : DISPOSITIU ##
-########################
+#########################
+##  CLASE : DISPOSITIU ##
+#########################
 
 # Tots els dispositius de la xarxa seran un objecte d'aquesta clase
 # Els dispositius s'enllacen entre si (forman relacions pare-fill)
