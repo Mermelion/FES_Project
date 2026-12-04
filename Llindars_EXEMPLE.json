@@ -1,5 +1,5 @@
 {
-  "latencia_maxima_ms": 100,
-  "jitter_maxim_ms": 30,
-  "perdua_maxima_percentatge": 5
+  "latencia_max": 100,
+  "jitter_maxi": 30,
+  "perdues_max": 5
 }

@@ -1,5 +1,5 @@
 {
-  "latencia_maxima_ms": null,
-  "jitter_maxim_ms": null,
-  "perdua_maxima_percentatge": null
+  "latencia_max": null,
+  "jitter_max": null,
+  "perdues_max": null
 }
