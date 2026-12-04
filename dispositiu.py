@@ -7,6 +7,7 @@
 # Aquests enllaços formen l'arbre de dependència
 
 from dataclasses import dataclass, field
+from math import isfinite
 from typing import Optional, List
 
 # **from dataclasses import dataclass** ens facilitarà la manera d'escriure el codi de la classe
@@ -65,4 +66,62 @@ class Dispositiu:
 
 # ------------ MÈTODES ------------
 
-# AÚN FALTA, VOY A IR A POR OTRA CLASE (Adri)
+    def _validar_mostra(self, temps_ms):
+
+        """Comprova que el temps de resposta sigui un nombre finit i no negatiu."""
+
+        if isinstance(temps_ms, bool) or not isinstance(temps_ms, (int, float)):
+            raise ValueError("El temps de resposta ha de ser un nombre.")
+        
+        if isinstance(temps_ms, float) and not isfinite(temps_ms):
+            raise ValueError("El temps de resposta ha de ser finit.")
+        
+        if temps_ms < 0:
+            raise ValueError("El temps de resposta no pot ser negatiu.")
+
+    def registrar_mostra(self, temps_ms):
+
+        """Valida un ping rebut i l'afegeix a l'històric intern _mostres_ms."""
+
+        self._validar_mostra(temps_ms)
+        self._mostres_ms.append(float(temps_ms))
+
+    def obtenir_mostres(self):
+
+        """Retorna una còpia de la llista de mostres per protegir l'històric intern."""
+
+        return self._mostres_ms.copy()
+
+    def calcular_metriques(self, paquets_enviats):
+
+        """Calcula disponibilitat, pèrdues, latència mitjana i jitter a partir de les mostres."""
+
+        if paquets_enviats <= 0:
+            raise ValueError("El nombre de paquets enviats ha de ser superior a 0.")
+
+        paquets_rebuts = len(self._mostres_ms)
+
+        # CÀLCUL DE DISPONIBILITAT I PÈRDUES
+        self.disponibilitat = (paquets_rebuts / paquets_enviats) * 100.0
+        self.perdues = 100.0 - self.disponibilitat
+
+        # CÀLCUL DE LATÈNCIA MITJANA
+        if paquets_rebuts > 0:
+            self.latencia_mitjana = sum(self._mostres_ms) / paquets_rebuts
+        else:
+            self.latencia_mitjana = None
+
+        # CÀLCUL DE JITTER
+        if paquets_rebuts >= 2:
+            diferencies = []    
+
+            for i in range(paquets_rebuts - 1):
+                diferencies.append(abs(self._mostres_ms[i + 1] - self._mostres_ms[i]))
+                    # Mesura quant varia el temps de resposta entre un ping i el següent
+
+            self.jitter = sum(diferencies) / len(diferencies)
+        else:
+            if paquets_rebuts == 1:
+                self.jitter = 0.0
+            else:
+                self.jitter = None
