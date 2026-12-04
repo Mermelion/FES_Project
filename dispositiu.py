@@ -55,6 +55,7 @@ class Dispositiu:
 
 # Posarem tots els camps en None per defecte, ja que encara no s'han analitzat
 
+    mostres_ms:         List[float]     = field(default_factory = list)  # Temps (ms) de cada ping rebut
     disponibilitat:     Optional[float] = None  # % de pings respostos
     perdues:            Optional[float] = None  # % de pings perduts
     latencia_mitjana:   Optional[float] = None  # Latència mitjana (ms)
