@@ -1,0 +1,100 @@
+{
+  "dispositius": [
+    {
+      "id": "R1",
+      "nom": "Router principal",
+      "tipus": "router",
+      "ip": "192.168.1.1",
+      "ubicacio": "Sala de servidors",
+      "node_pare": null
+    },
+    {
+      "id": "SW-CORE",
+      "nom": "Switch principal",
+      "tipus": "switch",
+      "ip": "192.168.1.2",
+      "ubicacio": "Sala de servidors",
+      "node_pare": "R1"
+    },
+    {
+      "id": "SRV1",
+      "nom": "Servidor de fitxers",
+      "tipus": "servidor",
+      "ip": "192.168.1.10",
+      "ubicacio": "Sala de servidors",
+      "node_pare": "SW-CORE"
+    },
+    {
+      "id": "SW-P1",
+      "nom": "Switch planta 1",
+      "tipus": "switch",
+      "ip": "192.168.1.3",
+      "ubicacio": "Planta 1",
+      "node_pare": "SW-CORE"
+    },
+    {
+      "id": "AP1",
+      "nom": "Punt d'accés WiFi planta 1",
+      "tipus": "punto_acces",
+      "ip": "192.168.1.20",
+      "ubicacio": "Planta 1",
+      "node_pare": "SW-P1"
+    },
+    {
+      "id": "PC1",
+      "nom": "Equip administració 1", 
+      "tipus": "equip", 
+      "ip":"192.168.1.101", 
+      "ubicacio":"Administració", 
+      "node_pare":"SW-P1"
+    },
+    {
+      "id": "PC2",
+      "nom": "Equipo administració 2",
+      "tipus": "equipo",
+      "ip": "192.168.1.102",
+      "ubicacio": "Administració",
+      "node_pare": "SW-P1"
+    },
+    {
+      "id": "IMP1",
+      "nom": "Impresora planta 1",
+      "tipus": "impresora",
+      "ip": "192.168.1.150",
+      "ubicacio": "Planta 1",
+      "node_pare": "SW-P1"
+    },
+    {
+      "id": "SW-P2",
+      "nom": "Switch planta 2",
+      "tipus": "switch",
+      "ip": "192.168.1.4",
+      "ubicacio": "Planta 2",
+      "node_pare": "SW-CORE"
+    },
+    {
+      "id": "PC3",
+      "nom": "Equip suport tècnic",
+      "tipus": "equip",
+      "ip": "192.168.1.103",
+      "ubicacio": "Suport tècnic",
+      "node_pare": "SW-P2"
+    },
+    {
+      "id": "AMP1",
+      "nom": "Amplificador sala de reunions",
+      "tipus": "amplificador",
+      "ip": "192.168.1.30",
+      "ubicacio": "Sala de reunions",
+      "node_pare": "SW-P2"
+    },
+    {
+      "id": "PC4",
+      "nom": "Equipo sala de reunions",
+      "tipus": "equipo",
+      "ip": "192.168.1.104",
+      "ubicacio": "Sala de reunions",
+      "node_pare  ": "AMP1"
+    }
+  ]
+}

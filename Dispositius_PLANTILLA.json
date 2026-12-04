@@ -1,0 +1,12 @@
+{
+  "dispositius": [
+    {
+      "id": "",
+      "nom": "",
+      "tipus": "",
+      "ip": "",
+      "ubicacio": "",
+      "node_pare": null
+    }
+  ]
+}
