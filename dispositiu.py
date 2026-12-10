@@ -84,13 +84,23 @@ class Dispositiu:
         """Valida un ping rebut i l'afegeix a l'històric intern _mostres_ms."""
 
         self._validar_mostra(temps_ms)
-        self._mostres_ms.append(float(temps_ms))
+        self.mostres_ms.append(float(temps_ms))
+
+    def registrar_mostres(self, mostres: List[Optional[float]], paquets_enviats: int):
+       
+        """Rep la llista de pings del Sondejador (amb floats o None), els registra i calcula mètriques."""
+        
+        self.mostres_ms.clear()
+        for mostra in mostres:
+            if mostra is not None:
+                self.registrar_mostra(mostra)
+        self.calcular_metriques(paquets_enviats)
 
     def obtenir_mostres(self):
 
         """Retorna una còpia de la llista de mostres per protegir l'històric intern."""
 
-        return self._mostres_ms.copy()
+        return self.mostres_ms.copy()
 
     def calcular_metriques(self, paquets_enviats):
 
@@ -99,7 +109,7 @@ class Dispositiu:
         if paquets_enviats <= 0:
             raise ValueError("El nombre de paquets enviats ha de ser superior a 0.")
 
-        paquets_rebuts = len(self._mostres_ms)
+        paquets_rebuts = len(self.mostres_ms)
 
         # CÀLCUL DE DISPONIBILITAT I PÈRDUES
         self.disponibilitat = (paquets_rebuts / paquets_enviats) * 100.0
@@ -107,7 +117,7 @@ class Dispositiu:
 
         # CÀLCUL DE LATÈNCIA MITJANA
         if paquets_rebuts > 0:
-            self.latencia_mitjana = sum(self._mostres_ms) / paquets_rebuts
+            self.latencia_mitjana = sum(self.mostres_ms) / paquets_rebuts
         else:
             self.latencia_mitjana = None
 
@@ -116,7 +126,7 @@ class Dispositiu:
             diferencies = []    
 
             for i in range(paquets_rebuts - 1):
-                diferencies.append(abs(self._mostres_ms[i + 1] - self._mostres_ms[i]))
+                diferencies.append(abs(self.mostres_ms[i + 1] - self.mostres_ms[i]))
                     # Mesura quant varia el temps de resposta entre un ping i el següent
 
             self.jitter = sum(diferencies) / len(diferencies)
