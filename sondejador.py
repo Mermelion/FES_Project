@@ -87,8 +87,9 @@ class SondejadorReal(Sondejador):
         return mostres
 
     def _extreure_temps_ms(self, sortida_ping: str) -> Optional[float]:
-        """Busca dins el text del ping el valor numèric de temps (ex: 'time=14.2 ms' o 'tiempo<1ms')."""
+        """Busca dins el text del ping el valor numèric de temps."""
         
+        # Agafa el temps dintre de la resposta del ping de estructura (exemple): Reply from 8.8.8.8: bytes=32 time=14.2 ms TTL=117
         coincidencia = re.search(r"(?:time|tiempo)[=<]\s*(\d+(?:[.,]\d+)?)\s*ms", sortida_ping, re.IGNORECASE)
         if coincidencia:
             valor_text = coincidencia.group(1).replace(",", ".")
@@ -116,9 +117,10 @@ class SondejadorSimulat(Sondejador):
         if self._te_algun_avantpassat_caigut(dispositiu):
             return [None] * self.num_paquets
 
-        mostres: List[Optional[float]] = []
+        mostres = []
         for _ in range(self.num_paquets):
-            if random.random() < self.prob_perdua:
+            # Si el numero aleatori és menor que la probabilitat de pèrdua, considerem el paquet com a perdut
+            if random.random() < self.prob_perdua:  #random.random() retorna un float entre 0.0 i 1.0
                 mostres.append(None)
             else:
                 # Afegim una petita variació aleatòria perquè hi hagi jitter realista
@@ -127,16 +129,16 @@ class SondejadorSimulat(Sondejador):
 
         return mostres
 
-    def _te_algun_avantpassat_caigut(self, dispositiu: Dispositiu) -> bool:
+    def _te_algun_avantpassat_caigut(self, dispositiu):
         """Comprova si aquest dispositiu o qualsevol node superior (pare, avi...) està marcat com a caigut."""
+        
         if not self.ids_caiguts:
             return False
 
+        # Recorrem l'arbre de dependències cap amunt per veure si algun node està a la llista de caiguts
         actual: Optional[Dispositiu] = dispositiu
         while actual is not None:
             if actual.id in self.ids_caiguts:
                 return True
             actual = actual.pare
         return False
-
-    # QUEDA LIMPIAR (Adri)
