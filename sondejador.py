@@ -40,7 +40,6 @@ class Sondejador(ABC):
 
     @abstractmethod
     def sondejar_dispositiu(self, dispositiu):
-
         """Envia 'num_paquets' a un dispositiu i retorna la llista de temps en ms (o None si es perd)."""
 
         pass
@@ -48,7 +47,6 @@ class Sondejador(ABC):
             # i serà implementada a les subclasses SondejadorReal i SondejadorSimulat
 
     def sondejar_xarxa(self, topologia):
-
         """Recorre tots els dispositius de la topologia, els sondeja i actualitza les seves mètriques."""
         
         for disp in topologia.obtenir_tots_els_dispositius():
