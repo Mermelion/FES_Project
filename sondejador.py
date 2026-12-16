@@ -22,7 +22,7 @@ from topologia import Topologia
 class Sondejador(ABC):
     """Gestiona l'execució dels sondejos (reals o simulats) sobre els dispositius."""
 
-    # ABC (abstract base class) indica que aquesta classe és abstracta i no es pot instanciar directament.
+    # ABC (abstract base class) indica que aquesta classe és abstracta -> només pot instanciar el sondejador simulat i el real.
 
 # ---- PARÀMETRES DE CONFIGURACIÓ DEL SONDEIG ----
 
@@ -58,7 +58,7 @@ class Sondejador(ABC):
 class SondejadorReal(Sondejador):
     """Executa pings reals contra la IP de cada dispositiu usant el sistema operatiu."""
 
-    def sondejar_dispositiu(self, dispositiu: Dispositiu) -> List[Optional[float]]:
+    def sondejar_dispositiu(self, dispositiu):
         mostres: List[Optional[float]] = []
         es_windows = platform.system().lower() == "windows"
 
@@ -72,9 +72,9 @@ class SondejadorReal(Sondejador):
             try:
                 resultat = subprocess.run(
                     comanda,
-                    capture_output=True,
-                    text=True,
-                    timeout=self.timeout_s + 1.0
+                    capture_output = True,          # Guarda el text de sortida i error en resultat.stdout i resultat.stderr
+                    text = True,                    # Indica que volem el text en lloc de bytes
+                    timeout = self.timeout_s + 1.0  # Afegim 1 segon extra per evitar que el SO es quedi penjat
                 )
                 if resultat.returncode == 0:
                     temps_ms = self._extreure_temps_ms(resultat.stdout)
@@ -88,6 +88,7 @@ class SondejadorReal(Sondejador):
 
     def _extreure_temps_ms(self, sortida_ping: str) -> Optional[float]:
         """Busca dins el text del ping el valor numèric de temps (ex: 'time=14.2 ms' o 'tiempo<1ms')."""
+        
         coincidencia = re.search(r"(?:time|tiempo)[=<]\s*(\d+(?:[.,]\d+)?)\s*ms", sortida_ping, re.IGNORECASE)
         if coincidencia:
             valor_text = coincidencia.group(1).replace(",", ".")
@@ -102,8 +103,15 @@ class SondejadorSimulat(Sondejador):
     latencia_base_ms: float = 12.0   # Latència mitjana normal d'un equip sa
     prob_perdua:      float = 0.05   # Probabilitat (0.0 a 1.0) de perdre un paquet aïllat
     ids_caiguts:      Optional[List[str]] = None  # Llista d'IDs que simularem totalment caiguts
+    
+    def __post_init__(self):
+        super().__post_init__()
+        if not (0.0 <= self.prob_perdua <= 1.0):
+            raise ValueError("La probabilitat de pèrdua ha d'estar entre 0.0 i 1.0.")
+        if self.latencia_base_ms < 0:
+            raise ValueError("La latència base no pot ser negativa.")
 
-    def sondejar_dispositiu(self, dispositiu: Dispositiu) -> List[Optional[float]]:
+    def sondejar_dispositiu(self, dispositiu):
         # Si l'equip està a la llista de caiguts (o algun dels seus pares ho està), perd tots els paquets
         if self._te_algun_avantpassat_caigut(dispositiu):
             return [None] * self.num_paquets

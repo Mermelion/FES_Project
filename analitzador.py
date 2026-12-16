@@ -43,6 +43,13 @@ class Analitzador:
     def classificar_estat(self, dispositiu):
         """Comparació de les mètriques amb els llindars"""
         
+        for clau in ("latencia_max", "jitter_max", "perdues_max"):
+            if clau not in self.llindars:
+                raise ValueError(f"Falta el llindar obligatori '{clau}' a l'Analitzador.")
+        
+        if dispositiu.perdues is None:
+            raise ValueError(f"El dispositiu '{dispositiu.id}' encara no s'ha sondejat.")
+        
         latencia_max = self.llindars["latencia_max"]
         jitter_max = self.llindars["jitter_max"]
         perdues_max = self.llindars["perdues_max"]
