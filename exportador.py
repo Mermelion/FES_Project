@@ -25,10 +25,15 @@ class Exportador:
 
 # ------------ MÈTODES ------------
 
-    def exportar_txt(self, topologia: Topologia, ruta_sortida: str, mode: str):
+    def exportar_txt(self, topologia, ruta_sortida, mode, causes_arrel):
         """Escriu el resum de causes arrel i l'arbre jeràrquic complet en un fitxer .txt."""
 
-        linies: List[str] = []
+        if not ruta_sortida or not str(ruta_sortida).strip():
+            raise ValueError("La ruta de sortida per a l'informe no pot estar buida.")
+        if not topologia.arrels:
+            raise ValueError("La topologia no té l'arbre construït. No es pot exportar.")
+
+        linies = []
         data_hora = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
         # CAPÇALERA DE L'INFORME
@@ -48,9 +53,6 @@ class Exportador:
         linies.append("-" * 60)
         linies.append("RESUM DE CAUSES ARREL")
         linies.append("-" * 60)
-
-        tots = topologia.obtenir_tots_els_dispositius()
-        causes_arrel = [disp for disp in tots if disp.causa == "ARREL"]
 
         if not causes_arrel:
             linies.append("No s'ha detectat cap incidència arrel. Tota la xarxa està en estat ÒPTIM.")

@@ -235,7 +235,8 @@ class FinestraPrincipalGUI(tk.Tk):
             self.after(0, self.mostrar_pantalla_resultats)
 
         except Exception as error:
-            self.after(0, lambda: self._gestionar_error_analisi(str(error)))
+            missatge = str(error)
+            self.after(0, lambda m=missatge: self._gestionar_error_analisi(m))
 
     def _gestionar_error_analisi(self, missatge: str):
         messagebox.showerror("Error durant l'anàlisi", missatge)
@@ -345,8 +346,9 @@ class FinestraPrincipalGUI(tk.Tk):
             return
 
         try:
+            causes_arrel = self.analitzador.obtenir_causes_arrel(self.topologia)
             exportador = Exportador()
-            exportador.exportar_txt(self.topologia, ruta, self.mode)
+            exportador.exportar_txt(self.topologia, ruta, self.mode, causes_arrel)
             messagebox.showinfo(
                 "Exportació completada",
                 f"Informe guardat correctament a:\n{ruta}",

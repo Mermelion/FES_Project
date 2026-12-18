@@ -1,0 +1,33 @@
+============================================================
+INFORME D'ANÀLISI DE XARXA - PROJECTE HAR
+============================================================
+Data i hora : 2026-12-17 19:11:46
+Mode        : Simulat
+Llindars    : latencia_max=100.0 ms | jitter_max=30.0 ms | perdues_max=5.0 %
+
+------------------------------------------------------------
+RESUM DE CAUSES ARREL
+------------------------------------------------------------
+- [CAIGUT] SW-P1 (Switch planta 1) | IP: 192.168.1.3 | Ubicació: Planta 1
+
+------------------------------------------------------------
+ESTAT JERÀRQUIC DE LA TOPOLOGIA
+------------------------------------------------------------
+R1 - Router principal (192.168.1.1) [ÒPTIM] (Latència: 12.25 ms, Jitter: 4.52 ms, Pèrdues: 0.0 %)
+    |-- SW-CORE - Switch principal (192.168.1.2) [ÒPTIM] (Latència: 13.71 ms, Jitter: 2.63 ms, Pèrdues: 0.0 %)
+        |-- SRV1 - Servidor de fitxers (192.168.1.10) [ÒPTIM] (Latència: 12.44 ms, Jitter: 1.13 ms, Pèrdues: 0.0 %)
+        |-- SW-P1 - Switch planta 1 (192.168.1.3) [CAIGUT | Causa: ARREL] (Latència: N/A, Jitter: N/A, Pèrdues: 100.0 %)
+            |-- AP1 - Punt d'accés WiFi planta 1 (192.168.1.20) [CAIGUT | Causa: COLATERAL] (Latència: N/A, Jitter: N/A, Pèrdues: 100.0 %)
+            |-- PC1 - Equip administració 1 (192.168.1.101) [CAIGUT | Causa: COLATERAL] (Latència: N/A, Jitter: N/A, Pèrdues: 100.0 %)
+            |-- PC2 - Equipo administració 2 (192.168.1.102) [CAIGUT | Causa: COLATERAL] (Latència: N/A, Jitter: N/A, Pèrdues: 100.0 %)
+            |-- IMP1 - Impresora planta 1 (192.168.1.150) [CAIGUT | Causa: COLATERAL] (Latència: N/A, Jitter: N/A, Pèrdues: 100.0 %)
+        |-- SW-P2 - Switch planta 2 (192.168.1.4) [ÒPTIM] (Latència: 12.40 ms, Jitter: 3.45 ms, Pèrdues: 0.0 %)
+            |-- PC3 - Equip suport tècnic (192.168.1.103) [ÒPTIM] (Latència: 13.02 ms, Jitter: 3.52 ms, Pèrdues: 0.0 %)
+            |-- AMP1 - Amplificador sala de reunions (192.168.1.30) [ÒPTIM] (Latència: 11.78 ms, Jitter: 2.07 ms, Pèrdues: 0.0 %)
+                |-- PC4 - Equipo sala de reunions (192.168.1.104) [ÒPTIM] (Latència: 14.26 ms, Jitter: 1.64 ms, Pèrdues: 0.0 %)
+
+============================================================
+
+# NOTA DE PROGRAMADOR:
+# AQUEST ÉS UN INFORME EXPORTAT A PARTIR DELS JSON D'EXEMPLE I AMB MODE Simulat
+# EL DEIXEM PER DEIXAR LA VISUALITZACIÓ DE COM ES L'INFORME
