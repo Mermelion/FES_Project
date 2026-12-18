@@ -76,8 +76,14 @@ class Analitzador:
         # Si el dispositiu no és pare però no és òptim, la causa es colateral
         actual = dispositiu.pare
         while actual is not None:
-            if actual.estat != "ÒPTIM":
+            # Si el pare del dispositiu està caigut, la causa de que estigui serà col·lateral
+            if dispositiu.estat == "CAIGUT" and actual.estat == "CAIGUT":
                 return "COLATERAL"
+
+            # Si el pare no és òptim i el dispositiu està degradat, és causa col·lateral
+            if dispositiu.estat == "DEGRADAT" and actual.estat in ("CAIGUT","DEGRADAT"):
+                return "COLATERAL"
+
             actual = actual.pare  # Pujem un nivell més amunt en l'arbre de dependències
         
         return "ARREL"  # Si no te pare i no és òptim, aquest disposiitu és la causa del problema
